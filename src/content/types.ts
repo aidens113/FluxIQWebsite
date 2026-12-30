@@ -32,23 +32,38 @@ export type SplitTitle = { lead: string; muted: string };
 
 /**
  * How a value reads at a glance: `ok` is green, `attention` is the accent,
- * `neutral` is muted text. Used by the extension page's side-panel sketch.
+ * `neutral` is muted text.
  */
 export type Tone = "ok" | "attention" | "neutral";
 
 /** A short titled paragraph: one of a section's points. */
 export type Point = { title: string; body: string };
 
+/** One tier shown in the static Hero execution summary card. */
+export type HeroTier = {
+  tier: string;
+  title: string;
+  detail: string;
+  badge: string;
+  tone: Tone;
+};
+
 export type HeroContent = {
   title: SplitTitle;
   lede: string;
   actions: readonly ActionLink[];
+  summary: {
+    label: string;
+    status: string;
+    tiers: readonly HeroTier[];
+    guarantees: readonly string[];
+  };
 };
 
 /** Home page section anchors, without the leading `#`. */
 export type HomeSectionId = "why" | "framework" | "how-it-works" | "vision" | "paper" | "status";
 
-/** A mock automation in the side-panel sketch. */
+/** A mock automation in the extension side-panel sketch. */
 export type PanelItem = { name: string; detail: string; tone: Tone };
 
 export type ExtensionContent = {

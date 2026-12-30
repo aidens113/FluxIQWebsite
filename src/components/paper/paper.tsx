@@ -4,7 +4,7 @@ import { SectionTitle } from "@/components/ui/section-title";
 import { PAPER } from "@/content/paper";
 import { PaperCard } from "./paper-card";
 
-/** The Technical Vision & Architecture paper: its pages turning with its contents, and the download. */
+/** The Technical Vision & Architecture paper: static cover, contents list, and PDF download. */
 export function Paper() {
   return (
     <PageSection id={PAPER.id} labelledBy="paper-title">
@@ -15,12 +15,13 @@ export function Paper() {
             <SectionTitle id="paper-title">
               {PAPER.heading.lead} <span className="text-dim">{PAPER.heading.muted}</span>
             </SectionTitle>
+            <p className="mt-4 max-w-[600px] text-[15px] leading-[1.6] text-muted">{PAPER.note}</p>
           </>
         }
         actions={
-          <div className="mt-5.5 flex flex-col gap-2.5 md:mt-8 md:flex-row md:items-center md:gap-4.5">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4.5">
             <LinkButton action={{ ...PAPER.link, variant: "primary" }} />
-            <span className="text-center font-mono text-[11.5px] text-dim">{PAPER.format}</span>
+            <span className="text-center font-mono text-xs text-dim sm:text-left">{PAPER.format}</span>
           </div>
         }
       />

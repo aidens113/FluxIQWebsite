@@ -43,6 +43,7 @@ const PASSING = `<!DOCTYPE html><html lang="en" class="antialiased"><head><meta 
 <section id="how-it-works"><img src="/wave.svg" alt=""/><p>Record a Flow; the Router picks a Subflow; policies &amp; a policyholder are fine words; many models too.</p></section>
 <section id="framework"><p>Reviewed adaptations, never silent ones.</p></section>
 <section id="vision"><a href="https://github.com/aidens113/FluxIQ" target="_blank" rel="noopener noreferrer">Core</a>
+<a href="https://github.com/aidens113/FluxIQ/tree/exp/connections" target="_blank" rel="noopener noreferrer">Connections</a>
 <a href="https://github.com/aidens113/FluxIQWebExtension" target="_blank" rel="noreferrer noopener external">Extension</a></section>
 <section id="paper"></section><section id="status"><p>In progress</p></section>
 <section id="why"><a href="https://github.com/aidens113/FluxIQ/blob/main/LICENSE.md">License</a>

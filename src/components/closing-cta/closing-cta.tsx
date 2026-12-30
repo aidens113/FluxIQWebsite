@@ -3,17 +3,13 @@ import { LinkButton } from "@/components/ui/link-button";
 import { CLOSING_CTA } from "@/content/closing-cta";
 
 /**
- * The closing call to action: a full-width band between amber hairlines on a
- * soft amber gradient. The buttons sit beside the heading from `md` up and
- * stack full width on the phone.
+ * The closing call to action: a clean static band between amber hairlines.
+ * The buttons sit beside the heading from `md` up and stack full width on phones.
  */
 export function ClosingCta() {
   return (
-    <section
-      aria-labelledby="closing-cta-title"
-      className="border-y border-amber-edge bg-[linear-gradient(110deg,var(--color-amber-wash),var(--color-ink)_45%,var(--color-amber-row)_75%,var(--color-ink))]"
-    >
-      <Container className="py-20 md:flex md:items-center md:justify-between md:gap-8 md:py-24">
+    <section aria-labelledby="closing-cta-title" className="border-y border-amber-edge bg-amber-wash">
+      <Container className="py-18 md:flex md:items-center md:justify-between md:gap-10 md:py-24">
         <div className="min-w-0">
           <h2
             id="closing-cta-title"
@@ -21,7 +17,7 @@ export function ClosingCta() {
           >
             {CLOSING_CTA.heading}
           </h2>
-          <p className="mt-3 hidden max-w-[560px] text-lg leading-[1.55] text-muted md:block">{CLOSING_CTA.lede}</p>
+          <p className="mt-3 max-w-[560px] text-[15.5px] leading-[1.55] text-muted md:text-lg">{CLOSING_CTA.lede}</p>
         </div>
         <div className="mt-7 flex flex-col gap-2.5 md:mt-0 md:flex-none md:flex-row md:gap-3">
           {CLOSING_CTA.actions.map((action) => (

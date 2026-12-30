@@ -44,36 +44,8 @@
   }
 }
 
-/* Motion. Every animation below runs only when the visitor has not asked for
-   reduced motion, so under `prefers-reduced-motion: reduce` nothing moves. */
-
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-}
-
-/* Reveal on scroll, with no JavaScript: <Reveal> renders `[data-reveal]`.
-   The rise completes once the element has fully entered the viewport, so wrap
-   blocks shorter than a screen. Browsers without scroll-driven animations
-   skip the rule and show the content as it is. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    [data-reveal] {
-      animation: reveal-rise ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
   }
 }

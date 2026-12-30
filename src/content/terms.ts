@@ -25,7 +25,7 @@ export const TERMS: LegalDocument = {
         {
           paragraph: [
             t(
-              "getfluxiq.com describes FluxIQ and its direction. Illustrations, examples, and concepts on the site, such as the savings example and the generated-app concept, are illustrative and do not describe shipped features or real results.",
+              "getfluxiq.com describes FluxIQ and its direction. Examples, architecture summaries, and roadmap stages on the site are illustrative and do not guarantee future shipped features.",
             ),
           ],
         },
