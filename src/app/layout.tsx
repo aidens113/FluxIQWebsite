@@ -4,7 +4,7 @@ import { AnalyticsNotice } from "@/components/analytics/analytics-notice";
 import { SITE } from "@/content/site";
 import "./globals.css";
 
-const SITE_TITLE = "FluxIQ: Only pay AI for what it doesn’t already know";
+const SITE_TITLE = "FluxIQ: Symbolic-first automation";
 
 // Geist and Geist Mono ship with the site (src/app/fonts, SIL Open Font
 // License in OFL.txt): the variable fonts from Vercel's `geist` package 1.7.2,

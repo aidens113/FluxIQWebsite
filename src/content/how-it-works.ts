@@ -1,16 +1,22 @@
-import type { HomeSectionId, SplitTitle } from "./types";
+import type { HomeSectionId, SplitTitle, Tone } from "./types";
 
-/** Words with a shorter form for a phone. */
-export type HowPhrase = { full: string; short: string };
-
-/** The static icon drawn beside a benefit. */
-export type HowBenefitIcon = "clock" | "shield" | "wrench" | "trend";
-
-/** One thing a Flow gives you, in a few words. */
-export type HowBenefit = {
-  icon: HowBenefitIcon;
+/** One layer in FluxIQ's four-layer symbolic knowledge model. */
+export type KnowledgeLayer = {
+  id: string;
   title: string;
-  detail: string;
+  scope: string;
+  tone: Tone;
+  body: string;
+  facts: readonly string[];
+};
+
+/** One stage in FluxIQ's deterministic execution pipeline. */
+export type ExecutionStep = {
+  number: string;
+  title: string;
+  tag: string;
+  tone: Tone;
+  body: string;
 };
 
 export type HowItWorksContent = {
@@ -18,66 +24,97 @@ export type HowItWorksContent = {
   eyebrow: string;
   title: SplitTitle;
   lede: string;
-  /** What the illustration shows, for assistive tech. */
-  description: string;
-  ask: { label: string; text: string };
-  flow: { label: string; name: string; schedule: HowPhrase };
-  lanes: { flux: string; script: HowPhrase };
-  /** The eight mornings along the tracks, and the rows each morning adds. */
-  days: readonly string[];
-  rows: readonly number[];
-  site: string;
-  marker: { before: HowPhrase; after: HowPhrase };
-  notes: { looking: HowPhrase; testing: HowPhrase; fixed: HowPhrase; notFound: HowPhrase };
-  sheet: { label: HowPhrase; unit: string };
-  benefits: readonly HowBenefit[];
+  layersHeader: { label: string; runtime: string };
+  layers: readonly KnowledgeLayer[];
+  proofNote: { label: string; body: string };
+  stepsHeader: { label: string; meta: string };
+  steps: readonly ExecutionStep[];
 };
 
-// Sources (Core f6ef9f4): a job is a Flow, authored instruction-first from a
-// plain request (runtime/flow-bootstrap,
-// docs/architecture/automation-studio/llm-flow-bootstrap.md); Flows run on a
-// schedule; purchases, deletion, and sending are always held for a person
-// (same bootstrap); when a site changes, the adaptation finds the new element
-// and a patch is kept only after a whole run on it is judged a success
-// (judged-promotion.ts); checks taper as a Flow earns trust and restart after
-// a fix (runtime/result-check-schedule).
-// Copy follows the approved concept C boards (HowTracks, HowTracksMobile;
-// "concept C" in docs/working/home-redesign.md). The job, the site, the days,
-// and the row counts are an invented example; the fix cost matches the savings
-// model in components/why-fluxiq/savings/model.ts (a fix about $0.05). The
-// site never claims runs are free.
+// Sources: aidens113/FluxIQ (exp/connections @ 8ca3f7c) —
+// docs/working/symbolic-connections-engine-plan.md,
+// docs/working/connections-scale-and-intelligence-plan.md,
+// docs/working/hierarchical-subgoal-subflow-learning.md,
+// docs/working/real-web-symbolic-lab-loop.md, packages/fxkm/.
 export const HOW_IT_WORKS: HowItWorksContent = {
   id: "how-it-works",
-  eyebrow: "How it works",
-  title: { lead: "Automations that", muted: "survive a redesign." },
-  lede: "Say it once. It runs every day, and fixes itself when the site changes.",
-  description:
-    "An example: “Every morning, add new roofers in Calgary to my sheet” becomes a Flow that runs every day at 7:00. Over eight mornings it runs two ways, as FluxIQ and as an ordinary recorded script. Overnight before Wednesday the site moves its search box into a new header. From Wednesday the recorded script cannot find the search box and adds nothing, so the sheet stops at 4 rows. FluxIQ sees the site changed, finds the box, tests the fix on a full run, keeps it for about $0.05, and carries on: 21 rows by the next Monday.",
-  ask: { label: "You said", text: "Every morning, add new roofers in Calgary to my sheet." },
-  flow: {
-    label: "Flow",
-    name: "Calgary roofer leads",
-    schedule: { full: "· every day, 7:00", short: "· daily, 7:00" },
+  eyebrow: "The new model",
+  title: { lead: "Four layers of knowledge.", muted: "One deterministic loop." },
+  lede: "The Connections Engine pairs a four-layer symbolic model with @fluxiq/fxkm—a Rust zero-copy mmap store—so actions resolve locally in sub-millisecond time and escalate only on real knowledge gaps.",
+  layersHeader: {
+    label: "Symbolic knowledge model",
+    runtime: "@fluxiq/fxkm · Rust napi-rs mmap",
   },
-  lanes: { flux: "FluxIQ", script: { full: "Recorded script", short: "Script" } },
-  days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"],
-  rows: [3, 1, 4, 2, 3, 5, 1, 2],
-  site: "roofers.example",
-  marker: {
-    before: { full: "The site, as recorded", short: "The site, as recorded" },
-    after: { full: "Overnight: site redesigned", short: "Overnight: site redesigned" },
+  layers: [
+    {
+      id: "L1",
+      title: "Global Model",
+      scope: "Read-only · Shared",
+      tone: "neutral",
+      body: "Over 230k+ normalized facts and 141k+ lexicon entries compiled from open sources (Schema.org, Open English WordNet, ConceptNet, VerbNet, WAI-ARIA, ISO) with zero cycles and zero contradictions.",
+      facts: ["230k+ facts", "141k+ lexicon", "Zero cycles", "global-model.fxkm"],
+    },
+    {
+      id: "L2",
+      title: "Environment-Class Packs",
+      scope: "Pluggable · @fluxiq/sdk",
+      tone: "neutral",
+      body: "Domain packs registered through defineEnvironment and fine-tunable via client KnowledgePacks—bringing typed Environment Nodes, weights, and actions without web or DOM assumptions in Core.",
+      facts: ["defineEnvironment", "Client KnowledgePack", "Domain-neutral"],
+    },
+    {
+      id: "L2.5",
+      title: "Workspace Learned Layer",
+      scope: "Persisted · SQLite",
+      tone: "attention",
+      body: "Persisted workspace rules, parameterized reusable subflows, and contrastive examples distilled from verified runs and validated by the Static Knowledge Verifier before saving.",
+      facts: ["Reusable subflows", "Contrastive examples", "Verified rules"],
+    },
+    {
+      id: "L3",
+      title: "Run Working Memory",
+      scope: "Ephemeral · Per run",
+      tone: "ok",
+      body: "Live Environment Nodes and state snapshots for the active run. Private ref handles and secret attributes are stripped automatically before local reasoning or an optional teacher step sees them.",
+      facts: ["Stripped ref & secret", "Live Environment Nodes", "Ephemeral"],
+    },
+  ],
+  proofNote: {
+    label: "Contrastive Proof Trees",
+    body: "Every symbolic decision emits a bit-for-bit reproducible proof tree—winner score breakdown plus why runner-ups did not fire—inspectable in /connections.",
   },
-  notes: {
-    looking: { full: "site changed, looking", short: "looking" },
-    testing: { full: "testing the fix", short: "testing" },
-    fixed: { full: "fixed for $0.05", short: "fixed, $0.05" },
-    notFound: { full: "search box not found", short: "not found" },
+  stepsHeader: {
+    label: "Deterministic execution loop",
+    meta: '0-LLM replay · teacherOnGap: "auto" | "off"',
   },
-  sheet: { label: { full: "In your sheet", short: "Sheet" }, unit: "rows" },
-  benefits: [
-    { icon: "clock", title: "Runs on your schedule", detail: "Daily, hourly, or weekly" },
-    { icon: "shield", title: "Asks before high-risk actions", detail: "Sending, buying, or deleting" },
-    { icon: "wrench", title: "Fixes itself, tested first", detail: "Kept only after a full run passes" },
-    { icon: "trend", title: "Costs less as it earns trust", detail: "Checks taper as it proves itself" },
+  steps: [
+    {
+      number: "01",
+      title: "Declare a FluxNode",
+      tag: "FluxNode",
+      tone: "neutral",
+      body: "Define the goal, target runtime, allowed scope, and check function once in code. Any target—web, desktop, mobile, or API—plugs in with defineEnvironment.",
+    },
+    {
+      number: "02",
+      title: "Replay or solve locally",
+      tag: "0 LLM calls",
+      tone: "ok",
+      body: "Compiled Flows replay deterministically with zero LLM calls. Otherwise, goals decompose into typed subgoals, reusing parameterized subflows with symbolic inference and a learned GBDT ranker at CPU speed.",
+    },
+    {
+      number: "03",
+      title: "Escalate only on gaps",
+      tag: "KnowledgeGap",
+      tone: "attention",
+      body: 'Only on an unknown KnowledgeGap—after offline recordings and fail-closed explorable probes—does an optional Teacher LLM (teacherOnGap: "auto" | "off") take a targeted step. High-risk lasting actions require approval.',
+    },
+    {
+      number: "04",
+      title: "Verify & distill",
+      tag: "L2.5 distill",
+      tone: "ok",
+      body: "Every teacher step is causally verified via StateDiff, checked by the Static Knowledge Verifier and Offline State Engine, and distilled into L2.5 so future runs stay local.",
+    },
   ],
 };

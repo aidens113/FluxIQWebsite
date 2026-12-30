@@ -1,23 +1,20 @@
-import { PAPER } from "@/content/paper";
+import type { PaperSection } from "@/content/paper";
 
 export type ContentsListProps = {
-  /** The section whose page is up, or -1 while the cover is. */
-  current: number;
+  sections: readonly PaperSection[];
 };
 
-/** The paper's contents, from `md` up, with the section on the page lit. */
-export function ContentsList({ current }: ContentsListProps) {
+/** The paper's numbered contents list (01–06). */
+export function ContentsList({ sections }: ContentsListProps) {
   return (
-    <ol className="mt-7 hidden gap-x-7 gap-y-3 text-[14.5px] md:grid lg:grid-cols-2">
-      {PAPER.sections.map((section, i) => (
-        <li
-          key={section.num}
-          className={`-mx-2.5 -my-1.5 rounded-lg px-2.5 py-1.5 transition-[background-color,color,box-shadow] duration-400 ${
-            i === current ? "bg-amber-row text-fg shadow-[inset_2px_0_0_var(--color-amber)]" : "text-muted"
-          }`}
-        >
-          <span className="mr-2 font-mono text-amber">{section.num}</span>
-          {section.title}
+    <ol className="mt-6 grid gap-x-8 gap-y-3 border-t border-line pt-6 text-[14.5px] sm:grid-cols-2">
+      {sections.map((section) => (
+        <li key={section.num} className="flex items-baseline justify-between gap-3">
+          <span className="min-w-0 text-soft">
+            <span className="mr-2 font-mono text-xs text-amber">{section.num}</span>
+            {section.title}
+          </span>
+          <span className="shrink-0 font-mono text-xs text-dim">p. {section.page}</span>
         </li>
       ))}
     </ol>

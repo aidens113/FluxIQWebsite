@@ -25,6 +25,7 @@ pairing are defined in
 | Document | Owner | Lines | Scope | Paired |
 | --- | --- | --- | --- | --- |
 | [landing-page.md](./landing-page.md) | Senior supervisor agent | 590 | Rebuild the getfluxiq.com landing page in Next.js with copy corrected against the FluxIQ repositories; excludes hosting cutover and any page beyond the landing page. | none |
+| [site-simplification.md](./site-simplification.md) | Senior supervisor agent | 106 | Remove all complex animations and client-side animation loops from getfluxiq.com, preserve the brand palette and typography, and rewrite content and sections to reflect FluxIQ's exp/connections model; excludes changing hosting infrastructure or pushing to main. | none |
 
-⚠ marks documents over the 800-line compaction threshold (0 of 6 here).
+⚠ marks documents over the 800-line compaction threshold (0 of 7 here).
 Compact them the next time work touches them; do not schedule a bulk rewrite.

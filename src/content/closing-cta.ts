@@ -7,14 +7,13 @@ export type ClosingCtaContent = {
   actions: readonly ActionLink[];
 };
 
-// The closing band from the v5 boards (home-redesign.md). "Open on GitHub" and
-// "run it on your machine" rest on the Status sources (public repositories;
-// Core runs locally, Node >=22, package.json).
+// Sources: aidens113/FluxIQ public repository and exp/connections branch;
+// Node 22+ local execution (README.md, packages/fluxiq/package.json).
 export const CLOSING_CTA: ClosingCtaContent = {
-  heading: "Stop paying for the same thinking twice.",
-  lede: "FluxIQ is open on GitHub. Build it and run it on your own machine.",
+  heading: "Stop paying AI to repeat what it already learned.",
+  lede: "FluxIQ is source-available on GitHub. Build it locally on Node 22+ or inspect the symbolic Connections Engine on exp/connections.",
   actions: [
-    { ...LINKS.coreRepo, label: "Get the framework", variant: "primary" },
-    { ...LINKS.paper, variant: "ghost" },
+    { ...LINKS.coreRepo, label: "View on GitHub", variant: "primary" },
+    { ...LINKS.connectionsBranch, label: "Explore exp/connections", variant: "ghost" },
   ],
 };

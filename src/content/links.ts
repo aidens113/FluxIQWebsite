@@ -6,6 +6,11 @@ export const LINKS = {
   home: { label: "Framework", href: "/", external: false },
   extensionPage: { label: "Extension", href: "/extension/", external: false },
   coreRepo: { label: "GitHub", href: "https://github.com/aidens113/FluxIQ", external: true },
+  connectionsBranch: {
+    label: "exp/connections",
+    href: "https://github.com/aidens113/FluxIQ/tree/exp/connections",
+    external: true,
+  },
   extensionRepo: {
     label: "Extension on GitHub",
     href: "https://github.com/aidens113/FluxIQWebExtension",

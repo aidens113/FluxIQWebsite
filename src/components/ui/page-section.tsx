@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Container } from "./container";
-import { Reveal } from "./reveal";
 
 export type PageSectionProps = {
   /** The in-page anchor, if the section has one. */
@@ -16,9 +15,7 @@ export type PageSectionProps = {
 export function PageSection({ id, labelledBy, className, children }: PageSectionProps) {
   return (
     <section id={id} aria-labelledby={labelledBy} className="border-t border-line">
-      <Container className="py-20 md:py-26">
-        <Reveal className={className}>{children}</Reveal>
-      </Container>
+      <Container className={`py-18 md:py-24 ${className ?? ""}`}>{children}</Container>
     </section>
   );
 }

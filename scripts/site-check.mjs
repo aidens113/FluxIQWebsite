@@ -44,6 +44,7 @@ import { gzipSync } from "node:zlib";
 
 export const ALLOWED_HREFS = [
   "https://github.com/aidens113/FluxIQ",
+  "https://github.com/aidens113/FluxIQ/tree/exp/connections",
   "https://github.com/aidens113/FluxIQWebExtension",
   "https://github.com/aidens113/FluxIQ/blob/main/LICENSE.md",
   "https://x.com/GetFluxIQ",

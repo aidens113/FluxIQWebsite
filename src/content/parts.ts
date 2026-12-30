@@ -1,158 +1,123 @@
 import { LINKS } from "./links";
 import type { HomeSectionId, SiteLink, SplitTitle } from "./types";
 
-// Sources: Core f6ef9f4 package.json (fluxiq 0.7.0), Automation Studio and the
-// TypeScript DSL (programs/automation-studio), datasets with CSV/JSON export
-// (api/handlers/datasets.ts), Identity & Access and Secret Keys programs.
-// Extension b6768b7: version 0.1.0 and browsers in the manifests, recorder,
-// list extraction with pagination, refusal on ambiguous targets
-// (docs/architecture/element-identity.md), no analytics (README.md), pairing
-// over the local client gateway: press Connect in the side panel, then
-// approve the matching code in FluxIQ (docs/user/install.md, quickstart.md).
-// The copy is the approved one-loop boards' (FitsLoop, FitsLoopMobile;
-// docs/working/home-redesign.md), which shortens the v5 copy and claims
-// nothing new. Both mocks are illustrations:
-// the Flow names, the code, and the search results are made up.
-
-/** The words for one of the two zones: where it runs, its illustration's caption, and where to read more. */
-export type PartCardCopy = {
-  /** Where this half runs, beside its icon. */
+/** One architectural card in the ecosystem grid. */
+export type EcosystemCard = {
   zone: string;
-  /** Drawn in the accent after the zone, such as a release note. */
   zoneTag?: string;
   title: string;
   body: string;
+  highlights: readonly string[];
   link: SiteLink;
-  /** What the illustration shows, for assistive tech. */
-  illustration: string;
 };
 
-/** One Flow in the framework mock's list, with when it last ran. */
-export type FlowRowCopy = { name: string; lastRan: string };
-
-/** The framework mock: the Flows screen, then the request to approve a code. */
-export type FlowsMockCopy = {
-  brand: string;
-  /** The status pill while a browser is, or is not, connected. */
-  connected: string;
-  notConnected: string;
-  /** The Flow that runs in the browser, and its status as it runs. */
-  liveFlow: string;
-  status: { ready: string; running: string; receiving: string; saved: string };
-  otherFlows: readonly FlowRowCopy[];
-  dialog: { title: string; note: string; approve: string; deny: string };
+/** The static embedded SDK code example shown beneath the ecosystem grid. */
+export type CodeSnippetContent = {
+  eyebrow: string;
+  caption: string;
+  filename: string;
+  badge: string;
+  code: string;
+  footer: { firstRun: string; secondRun: string };
 };
-
-/** A step the side panel lists as the extension does it. */
-export type LiveStepCopy = { verb: string; target: string };
-
-/** The extension mock: a search page beside FluxIQ's side panel. */
-export type BrowserMockCopy = {
-  /** The made-up site in the address bar. */
-  site: string;
-  /** What gets typed into the page's search box. */
-  query: string;
-  search: string;
-  results: readonly string[];
-  /** The results on a phone, where the page column is narrow. */
-  resultsShort: readonly string[];
-  brand: string;
-  pill: { off: string; pairing: string; connected: string };
-  connect: { title: string; note: string; button: string };
-  code: { title: string; waiting: string };
-  steps: readonly LiveStepCopy[];
-  /** Added to the last step once it has read the list. */
-  stepsResult: string;
-};
-
-/** The note under the wire for each thing that travels along it, and the mark once paired. */
-export type WireLabels = { code: string; job: string; rows: string; working: string; paired: string };
 
 export type PartsSectionContent = {
   id: HomeSectionId;
   eyebrow: string;
   title: SplitTitle;
   lede: string;
-  /** The pairing code both mocks show; made up. */
-  pairingCode: string;
-  framework: PartCardCopy;
-  extension: PartCardCopy;
-  flowsMock: FlowsMockCopy;
-  browserMock: BrowserMockCopy;
-  wire: WireLabels;
+  cards: readonly EcosystemCard[];
+  snippet: CodeSnippetContent;
 };
 
+// Sources: aidens113/FluxIQ (exp/connections @ 8ca3f7c) — README.md,
+// packages/fluxiq/package.json, packages/fxkm/, packages/sdk/,
+// packages/flux-visual-adapter/package.json,
+// docs/working/connections-scale-and-intelligence-plan.md;
+// aidens113/FluxIQWebExtension (exp/connections) — README.md.
 export const PARTS: PartsSectionContent = {
   id: "framework",
-  eyebrow: "How it fits together",
-  title: { lead: "FluxIQ remembers.", muted: "Your browser does the work." },
-  lede: "Connect them once with a code you approve. Then your jobs run in your browser.",
-  pairingCode: "K7Q 4MD",
-  framework: {
-    zone: "On your computer",
-    title: "Remembers every job",
-    body: "Runs them on schedule and fixes them when sites change.",
-    link: { ...LINKS.coreRepo, label: "Get the framework" },
-    illustration:
-      "Illustration: FluxIQ's list of Flows asks you to approve a browser's code, then shows a Flow running in your browser and saving its rows.",
-  },
-  extension: {
-    zone: "In your browser",
-    zoneTag: "Coming soon",
-    title: "Does the clicking for you",
-    body: "On the real sites you already use.",
-    link: { ...LINKS.extensionPage, label: "More about the extension" },
-    illustration:
-      "Illustration: the extension's side panel shows a code to approve, then searches a page and reads its list of results.",
-  },
-  flowsMock: {
-    brand: "FluxIQ",
-    connected: "Browser connected",
-    notConnected: "No browser connected",
-    liveFlow: "Roofing leads, Calgary",
-    status: {
-      ready: "ready",
-      running: "running in your browser",
-      receiving: "receiving rows…",
-      saved: "24 rows saved",
+  eyebrow: "Architecture",
+  title: { lead: "Domain-neutral core.", muted: "Plug in any environment." },
+  lede: "FluxIQ Core has zero web or DOM assumptions. Embed it inside one Node.js 22+ process with FluxIQ.local(), or run multi-process with fluxiq dev, the local control panel, and remote clients.",
+  cards: [
+    {
+      zone: "On your machine · Node 22+",
+      title: "FluxIQ Core & @fluxiq/fxkm",
+      body: "The domain-neutral Connections Engine backed by the Rust napi-rs mmap knowledge engine, Offline State Engine, and SQLite. Includes the local panel with Automation Studio, a 27-provider MeritRouter in /settings#ai-keys, and the /connections Model Debug Viewer.",
+      highlights: ["Rust mmap store", "27-provider MeritRouter", "/connections viewer"],
+      link: { ...LINKS.coreRepo, label: "View Core on GitHub" },
     },
-    otherFlows: [
-      { name: "Supplier prices", lastRan: "ran 6:00 am" },
-      { name: "Weekly report", lastRan: "ran Monday" },
-    ],
-    dialog: {
-      title: "A browser wants to connect",
-      note: "Approve only if this code matches your browser.",
-      approve: "Approve",
-      deny: "Deny",
+    {
+      zone: "Embedded or server",
+      title: "@fluxiq/sdk & Custom Environments",
+      body: "Run single-process with FluxIQ.local() or connect remotely via FluxIQ.connect(). Declare targets with defineEnvironment, execute pinned Flows, test offline with createTestEnvironmentClient, fine-tune client KnowledgePacks, or pair visual targets with @fluxiq/visual-adapter.",
+      highlights: ["FluxIQ.local()", "defineEnvironment", "@fluxiq/visual-adapter"],
+      link: { ...LINKS.connectionsBranch, label: "Explore exp/connections" },
     },
-  },
-  browserMock: {
-    site: "roofers.example",
-    query: "roofing",
-    search: "Search",
-    results: ["Summit Roofing Co.", "Peak Roofers", "Bow River Roofing", "Chinook Exteriors"],
-    resultsShort: ["Summit Roofing", "Peak Roofers", "Bow River", "Chinook"],
-    brand: "FluxIQ",
-    pill: { off: "Off", pairing: "Pairing", connected: "Connected" },
-    connect: {
-      title: "Not connected",
-      note: "Connect to the FluxIQ running on this computer.",
-      button: "Connect",
+    {
+      zone: "In your browser",
+      zoneTag: "Coming soon",
+      title: "Web Extension",
+      body: "Chrome/Edge (116+) and Firefox (128+) FluxNode client connecting over @fluxiq/client-gateway-websocket. Mounts Core's shared chat (@fluxiq/ui-components), records flows, and extracts paginated lists with no analytics or third-party tracking.",
+      highlights: ["Chrome/Edge 116+", "Firefox 128+", "WebSocket client"],
+      link: { ...LINKS.extensionPage, label: "More about the extension" },
     },
-    code: { title: "Approve this code in FluxIQ", waiting: "Waiting for your OK…" },
-    steps: [
-      { verb: "Type", target: "Search box" },
-      { verb: "Click", target: "Search" },
-      { verb: "Read", target: "Results list" },
-    ],
-    stepsResult: "24 rows",
-  },
-  wire: {
-    code: "← the code, for you to check",
-    job: "sending the job →",
-    rows: "← results coming back",
-    working: "working in your browser",
-    paired: "✓ Paired once",
+  ],
+  snippet: {
+    eyebrow: "Embedded quick start",
+    caption: "One Node.js file—no daemon or pairing. Switch FluxIQ.local() to FluxIQ.connect() for fluxiq dev.",
+    filename: "shop-local.mjs",
+    badge: "Embedded · Node 22+",
+    code: [
+      'import { FluxIQ, defineEnvironment, defineFluxNode, environmentNodeId, z } from "@fluxiq/sdk";',
+      "",
+      "// 1. Describe any environment: attributes, identity, and actions.",
+      "const shop = defineEnvironment({",
+      '  id: "shop",',
+      '  runtime: "shop",',
+      '  title: "Small shop",',
+      "  attributes: {",
+      "    type: { weight: 10 },",
+      "    text: { weight: 60 },",
+      "    name: { weight: 30, showToModel: false },",
+      "  },",
+      '  identity: { idFrom: ["type", "name"] },',
+      "  actions: {",
+      '    click: { description: "Click a link.", params: z.object({ target: environmentNodeId() }) },',
+      '    buy: { description: "Click a Buy button.", params: z.object({ target: environmentNodeId() }), lasting: "money" },',
+      "  },",
+      "});",
+      "",
+      "// 2. Declare the task as a FluxNode with explicit scope and check.",
+      "const buyMug = defineFluxNode({",
+      '  name: "shop.buy-mug",',
+      "  runtime: shop.runtime,",
+      '  goal: "Buy one Coffee mug, then go back to the shop home page.",',
+      '  start: "home",',
+      '  scope: { acts: ["money"] },',
+      "  outputs: z.any(),",
+      '  check: ({ outputs }) => outputs.acts?.length === 1 || "expected one purchase",',
+      "});",
+      "",
+      "// 3. Start FluxIQ embedded in this Node 22+ process.",
+      "const apiKey = process.env.ANTHROPIC_API_KEY;",
+      "const fluxiq = await FluxIQ.local({",
+      '  dataDir: "./.fluxiq",',
+      '  model: apiKey ? { provider: "anthropic", apiKey } : undefined,',
+      "  environments: [{ environment: shop, capture, perform }],",
+      "});",
+      "",
+      "try {",
+      "  const first = await fluxiq.run(buyMug, {});",
+      "  const second = await fluxiq.run(buyMug, {});",
+      "} finally {",
+      "  await fluxiq.close();",
+      "}",
+    ].join("\n"),
+    footer: {
+      firstRun: "Run 1: saves compiled Flow to ./.fluxiq",
+      secondRun: "Run 2: achieved · replayed · 0 LLM calls",
+    },
   },
 };
